@@ -11,7 +11,7 @@ import {
 import { saveScan } from "../services/scanStorage";
 
 // Camera screen component
-export default function CameraScreen({ onClose }) {
+export default function CameraScreen({ onClose, onUsePhoto }) {
   const [permission, requestPermission] = useCameraPermissions();
 
   // camera screen ref
@@ -90,7 +90,10 @@ export default function CameraScreen({ onClose }) {
             <Text style={styles.buttonText}>Retake</Text>
           </Pressable>
 
-          <Pressable style={styles.usePhotoButton} onPress={savePhoto}>
+          <Pressable
+            style={styles.usePhotoButton}
+            onPress={() => onUsePhoto(photo)}
+          >
             <Text style={styles.buttonText}>User Photo</Text>
           </Pressable>
         </View>
